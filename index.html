@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة دراسة جدوى مشاريع الدواجن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a3a1f;
+    --green-mid: #2d6a35;
+    --green-light: #4caf50;
+    --green-bright: #76c442;
+    --gold: #f0c040;
+    --gold-light: #fde98a;
+    --cream: #fafaf5;
+    --text-dark: #111b0f;
+    --text-mid: #2a4a2e;
+    --card-bg: #ffffff;
+    --border: #c8e6c9;
+    --shadow: 0 4px 24px rgba(30,90,35,0.10);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 50%, #e0f2f1 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(120deg, var(--green-dark) 60%, var(--green-mid) 100%);
+    color: #fff;
+    padding: 32px 24px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 32px rgba(0,0,0,0.18);
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(118,196,66,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -20px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(240,192,64,0.13) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  header p {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-top: 6px;
+  }
+  .header-icon { font-size: 2.8rem; margin-bottom: 8px; display: block; }
+
+  /* STEPS TABS */
+  .steps-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px 16px 0;
+    flex-wrap: wrap;
+  }
+  .step-btn {
+    background: #fff;
+    border: 2px solid var(--green-light);
+    color: var(--green-mid);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .step-btn:hover, .step-btn.active {
+    background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 3px 14px rgba(45,106,53,0.25);
+    transform: translateY(-1px);
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 20px auto 40px;
+    padding: 0 16px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+
+  /* CARD */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--green-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 1.3rem; }
+
+  /* FORM GRID */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media(max-width:600px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field label {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--text-mid);
+  }
+  .field input, .field select {
+    border: 1.5px solid #c5dfc7;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background: #f6fbf6;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    direction: ltr;
+    text-align: right;
+  }
+  .field input:focus {
+    border-color: var(--green-light);
+    box-shadow: 0 0 0 3px rgba(76,175,80,0.12);
+    background: #fff;
+  }
+  .field .hint {
+    font-size: 0.74rem;
+    color: #7aab7e;
+  }
+
+  /* BUTTONS */
+  .calc-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 18px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(45,106,53,0.22);
+  }
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(45,106,53,0.3);
+  }
+
+  /* RESULTS */
+  .results-wrapper { display: none; }
+  .results-wrapper.show { display: block; animation: fadeIn 0.4s ease; }
+
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.91rem;
+    margin-top: 6px;
+  }
+  .result-table th {
+    background: linear-gradient(90deg, var(--green-dark), var(--green-mid));
+    color: #fff;
+    padding: 10px 12px;
+    text-align: right;
+    font-weight: 700;
+  }
+  .result-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8f5e9;
+  }
+  .result-table tr:nth-child(even) td { background: #f1f8f1; }
+  .result-table tr:last-child td {
+    font-weight: 800;
+    background: #e8f5e9;
+    color: var(--green-dark);
+  }
+  .result-table .num { color: var(--green-mid); font-weight: 700; }
+  .result-table .total-row td { font-size:1rem; }
+
+  /* SUMMARY GRID */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media(max-width:600px){ .summary-grid { grid-template-columns: 1fr 1fr; } }
+
+  .summary-card {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 12px;
+    padding: 16px 12px;
+    color: #fff;
+    text-align: center;
+  }
+  .summary-card.gold { background: linear-gradient(135deg, #b8860b, #f0c040); color: var(--green-dark); }
+  .summary-card.profit { background: linear-gradient(135deg, #1a5c1a, #4caf50); }
+  .summary-card .s-label { font-size: 0.76rem; opacity: 0.88; margin-bottom: 4px; }
+  .summary-card .s-val { font-size: 1.25rem; font-weight: 900; }
+  .summary-card .s-sub { font-size: 0.72rem; opacity: 0.75; margin-top: 2px; }
+
+  /* PROFITABILITY TABLE */
+  .prof-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+  .prof-table th {
+    background: var(--green-dark);
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  .prof-table td {
+    padding: 9px 8px;
+    text-align: center;
+    border-bottom: 1px solid #ddf0dd;
+    font-size:0.85rem;
+  }
+  .prof-table td:first-child { text-align: right; font-weight:700; color: var(--green-dark); }
+  .prof-table tr:nth-child(even) td { background: #f4faf4; }
+  .prof-table .g { color: #1b7e1b; font-weight:800; }
+  .prof-table .r { color: #c0392b; font-weight:800; }
+
+  /* VERDICT */
+  .verdict {
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .verdict.profitable { background: #e8f5e9; color: #1b5e20; border: 2px solid #4caf50; }
+  .verdict.loss { background: #ffebee; color: #b71c1c; border: 2px solid #ef5350; }
+
+  /* RESET */
+  .reset-btn {
+    background: #fff;
+    border: 2px solid var(--green-light);
+    color: var(--green-mid);
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: var(--green-light); color: #fff; }
+
+  /* INFO BOX */
+  .info-box {
+    background: linear-gradient(90deg, #e8f5e9, #f1f8e9);
+    border-right: 4px solid var(--green-bright);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: var(--text-mid);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+
+  /* Section divider */
+  .sec-divider {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #9abf9d;
+    margin: 6px 0 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* PRINT */
+  @media print {
+    header, .steps-nav, .calc-btn, .reset-btn { display: none !important; }
+    body { background: #fff; }
+    .section { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-icon">🐔</span>
+  <h1>حاسبة دراسة الجدوى — مشاريع الدواجن</h1>
+  <p>Broiler Feasibility Study Calculator · أدخل بياناتك واحصل على التحليل الاقتصادي الكامل</p>
+</header>
+
+<!-- NAV TABS -->
+<div class="steps-nav">
+  <button class="step-btn active" onclick="goSection('s1',this)">1 · المعلومات الأساسية</button>
+  <button class="step-btn" onclick="goSection('s2',this)">2 · التكاليف الثابتة</button>
+  <button class="step-btn" onclick="goSection('s3',this)">3 · التكاليف المتغيرة</button>
+  <button class="step-btn" onclick="goSection('s4',this)">4 · العائدات</button>
+  <button class="step-btn" onclick="goSection('s5',this)">5 · النتائج والتحليل</button>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1 – Basic Info -->
+  <div id="s1" class="section active">
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> المعلومات الأساسية للمشروع</div>
+      <div class="info-box">
+        أدخل الأرقام الأساسية للمشروع. هذه البيانات تُستخدم في حساب جميع التكاليف والعائدات.
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>عدد الكتاكيت لكل دورة</label>
+          <input type="number" id="chicks" value="5000" min="100">
+          <span class="hint">مثال: 5000 كتكوت</span>
+        </div>
+        <div class="field">
+          <label>عدد الدورات في السنة</label>
+          <input type="number" id="cycles" value="6" min="1" max="12">
+          <span class="hint">مثال: 6 دورات</span>
+        </div>
+        <div class="field">
+          <label>نسبة النفوق % (Mortality)</label>
+          <input type="number" id="mortality" value="2" min="0" max="50" step="0.1">
+          <span class="hint">مثال: 2%</span>
+        </div>
+        <div class="field">
+          <label>متوسط وزن البيع (كجم/طائر)</label>
+          <input type="number" id="avgWeight" value="2" min="0.5" step="0.1">
+          <span class="hint">مثال: 2 كجم</span>
+        </div>
+        <div class="field">
+          <label>سعر بيع كجم الدواجن (جنيه)</label>
+          <input type="number" id="pricePerKg" value="27" min="1">
+          <span class="hint">مثال: 27 جنيه/كجم</span>
+        </div>
+        <div class="field">
+          <label>معدل الفائدة على القرض % (Credit Rate)</label>
+          <input type="number" id="creditRate" value="14.3" min="0" max="100" step="0.1">
+          <span class="hint">القيمة الثابتة المستخدمة: 14.3%</span>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="goSection('s2', document.querySelectorAll('.step-btn')[1])">التالي: التكاليف الثابتة ←</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2 – Fixed Costs -->
+  <div id="s2" class="section">
+    <div class="card">
+      <div class="card-title"><span class="icon">🏗️</span> التكاليف الثابتة (Fixed Costs)</div>
+      <div class="info-box">
+        التكاليف الثابتة = تكاليف الاستثمار. يتم حساب الاستهلاك بقسمة تكلفة الاستثمار على عمر الأصل بالسنوات.
+        <br>الاستهلاك السنوي = تكلفة الاستثمار ÷ عمر الأصل &nbsp;|&nbsp; الاستهلاك لكل دورة = الاستهلاك السنوي ÷ عدد الدورات
+      </div>
+
+      <div id="fixedItemsContainer"></div>
+
+      <button class="calc-btn" style="background:linear-gradient(90deg,#388e3c,#81c784); margin-top:10px;" onclick="addFixedItem()">+ إضافة بند ثابت</button>
+      <button class="calc-btn" onclick="goSection('s3', document.querySelectorAll('.step-btn')[2])">التالي: التكاليف المتغيرة ←</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3 – Variable Costs -->
+  <div id="s3" class="section">
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> التكاليف المتغيرة (Variable Costs)</div>
+      <div class="info-box">
+        التكاليف المتغيرة تتغير بزيادة أو نقص الإنتاج. تشمل: الكتاكيت، العلف، الأدوية، العمالة، وغيرها.
+      </div>
+      <div id="varItemsContainer"></div>
+      <button class="calc-btn" style="background:linear-gradient(90deg,#388e3c,#81c784); margin-top:10px;" onclick="addVarItem()">+ إضافة بند متغير</button>
+      <button class="calc-btn" onclick="goSection('s4', document.querySelectorAll('.step-btn')[3])">التالي: العائدات ←</button>
+    </div>
+  </div>
+
+  <!-- SECTION 4 – Returns -->
+  <div id="s4" class="section">
+    <div class="card">
+      <div class="card-title"><span class="icon">💰</span> إجمالي العائدات (Total Returns)</div>
+      <div class="info-box">
+        العائدات تشمل: بيع الدواجن + بيع الزبالة (السبلة) + أي دخل إضافي.
+        <br>عدد الطيور للبيع = عدد الكتاكيت × (1 - نسبة النفوق / 100)
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>إيراد الزبالة (السبلة) لكل دورة (جنيه)</label>
+          <input type="number" id="litterSales" value="3300" min="0">
+        </div>
+        <div class="field">
+          <label>إيرادات أخرى لكل دورة (جنيه)</label>
+          <input type="number" id="otherReturns" value="0" min="0">
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculate()">احسب النتائج الكاملة 🔢</button>
+    </div>
+  </div>
+
+  <!-- SECTION 5 – Results -->
+  <div id="s5" class="section">
+
+    <div id="resultsWrapper" class="results-wrapper">
+
+      <!-- SUMMARY CARDS -->
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="s-label">إجمالي التكاليف / دورة</div>
+          <div class="s-val" id="r_totalCostCycle">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">إجمالي العائد / دورة</div>
+          <div class="s-val" id="r_totalReturnCycle">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+        <div class="summary-card profit">
+          <div class="s-label">صافي الربح / دورة</div>
+          <div class="s-val" id="r_netProfitCycle">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">إجمالي التكاليف / سنة</div>
+          <div class="s-val" id="r_totalCostYear">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+        <div class="summary-card">
+          <div class="s-label">إجمالي العائد / سنة</div>
+          <div class="s-val" id="r_totalReturnYear">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+        <div class="summary-card gold">
+          <div class="s-label">صافي الربح / سنة</div>
+          <div class="s-val" id="r_netProfitYear">—</div>
+          <div class="s-sub">جنيه</div>
+        </div>
+      </div>
+
+      <!-- Fixed Costs Table -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🏗️</span> جدول التكاليف الثابتة</div>
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>تكلفة الاستثمار</th>
+                <th>عمر الأصل (سنة)</th>
+                <th>استهلاك سنوي</th>
+                <th>استهلاك / دورة</th>
+              </tr>
+            </thead>
+            <tbody id="fixedResultTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Variable Costs Table -->
+      <div class="card">
+        <div class="card-title"><span class="icon">📦</span> جدول التكاليف المتغيرة</div>
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>قيمة / دورة</th>
+                <th>قيمة / سنة</th>
+              </tr>
+            </thead>
+            <tbody id="varResultTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Total Costs Table -->
+      <div class="card">
+        <div class="card-title"><span class="icon">💼</span> إجمالي التكاليف</div>
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead>
+              <tr><th>البند</th><th>/ دورة</th><th>/ سنة</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>استهلاك الثابتة</td><td class="num" id="rt_fixedDep">—</td><td class="num" id="rt_fixedDepY">—</td></tr>
+              <tr><td>التكاليف المتغيرة</td><td class="num" id="rt_varCost">—</td><td class="num" id="rt_varCostY">—</td></tr>
+              <tr class="total-row"><td>الإجمالي</td><td class="num" id="rt_total">—</td><td class="num" id="rt_totalY">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Returns Table -->
+      <div class="card">
+        <div class="card-title"><span class="icon">💰</span> جدول العائدات</div>
+        <div style="overflow-x:auto;">
+          <table class="result-table">
+            <thead>
+              <tr><th>البند</th><th>العدد/التفاصيل</th><th>/ دورة</th><th>/ سنة</th></tr>
+            </thead>
+            <tbody id="returnResultTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Economic Analysis -->
+      <div class="card">
+        <div class="card-title"><span class="icon">📊</span> التحليل الاقتصادي — مقاييس الربحية</div>
+
+        <div style="overflow-x:auto;">
+          <table class="prof-table">
+            <thead>
+              <tr>
+                <th style="text-align:right; min-width:180px;">المؤشر</th>
+                <th>بدون قرض</th>
+                <th>قرض 50%</th>
+                <th>قرض 100%</th>
+              </tr>
+            </thead>
+            <tbody id="econTable">
+            </tbody>
+          </table>
+        </div>
+
+        <div id="verdictBox"></div>
+        <button class="reset-btn" onclick="resetAll()">🔄 إعادة الحساب</button>
+      </div>
+
+    </div>
+
+    <!-- placeholder before calc -->
+    <div id="noResults" class="card" style="text-align:center; padding:40px;">
+      <div style="font-size:3rem; margin-bottom:12px;">📊</div>
+      <p style="color:#666; font-size:1rem;">أكمل إدخال البيانات في الخطوات السابقة ثم اضغط "احسب النتائج"</p>
+    </div>
+
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let fixedItems = [];
+let varItems   = [];
+
+// ============================================================
+// INIT DEFAULT VALUES
+// ============================================================
+function init() {
+  fixedItems = [
+    { name: 'المبنى (Building)', cost: 500000, years: 20 },
+    { name: 'المعدات (Equipment)', cost: 30000, years: 5 },
+  ];
+  varItems = [
+    { name: 'الكتاكيت (Chicks)', valueCycle: 0, autoCalc: true },
+    { name: 'العلف والتغذية (Feeding)', valueCycle: 118000 },
+    { name: 'الأدوية واللقاحات (Drugs & Vaccines)', valueCycle: 20000 },
+    { name: 'العمالة (Labor)', valueCycle: 4000 },
+    { name: 'الإشراف البيطري (Vet supervision)', valueCycle: 800 },
+    { name: 'النقل وتكاليف أخرى (Transport)', valueCycle: 2000 },
+    { name: 'وقود وكهرباء ومياه (Fuel/Water)', valueCycle: 500 },
+    { name: 'فرشة (Litter bedding)', valueCycle: 1000 },
+    { name: 'تكاليف أخرى (Other costs)', valueCycle: 2000 },
+  ];
+  renderFixed();
+  renderVar();
+}
+
+// ============================================================
+// SECTION NAV
+// ============================================================
+function goSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ============================================================
+// RENDER FIXED ITEMS
+// ============================================================
+function renderFixed() {
+  const c = document.getElementById('fixedItemsContainer');
+  c.innerHTML = '';
+  fixedItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:#f6fbf6;border:1px solid #c8e6c9;border-radius:10px;padding:14px;margin-bottom:10px;';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-weight:800;color:#1a3a1f;">البند ${i+1}</span>
+        <button onclick="removeFixed(${i})" style="background:#ffebee;border:none;color:#c62828;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:0.8rem;">حذف</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم البند</label>
+          <input type="text" value="${item.name}" oninput="fixedItems[${i}].name=this.value" style="direction:rtl;text-align:right;">
+        </div>
+        <div class="field">
+          <label>تكلفة الاستثمار (جنيه)</label>
+          <input type="number" value="${item.cost}" oninput="fixedItems[${i}].cost=parseFloat(this.value)||0">
+        </div>
+        <div class="field">
+          <label>عمر الأصل (سنة)</label>
+          <input type="number" value="${item.years}" min="1" oninput="fixedItems[${i}].years=parseFloat(this.value)||1">
+        </div>
+        <div class="field" style="justify-content:flex-end;padding-top:16px;">
+          <span style="font-size:0.82rem;color:#4caf50;font-weight:700;">
+            استهلاك/سنة = ${fmt(item.cost/item.years)}<br>
+            استهلاك/دورة = ${fmt(item.cost/item.years/parseFloat(document.getElementById('cycles').value||6))}
+          </span>
+        </div>
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function addFixedItem() {
+  fixedItems.push({ name: 'بند جديد', cost: 0, years: 5 });
+  renderFixed();
+}
+function removeFixed(i) { fixedItems.splice(i,1); renderFixed(); }
+
+// ============================================================
+// RENDER VARIABLE ITEMS
+// ============================================================
+function renderVar() {
+  const c = document.getElementById('varItemsContainer');
+  c.innerHTML = '';
+  varItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:#f6fbf6;border:1px solid #c8e6c9;border-radius:10px;padding:14px;margin-bottom:10px;';
+    const isChick = item.autoCalc;
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-weight:800;color:#1a3a1f;">${item.name}</span>
+        ${i>0?`<button onclick="removeVar(${i})" style="background:#ffebee;border:none;color:#c62828;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:Cairo,sans-serif;font-size:0.8rem;">حذف</button>`:'<span></span>'}
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>اسم البند</label>
+          <input type="text" value="${item.name}" oninput="varItems[${i}].name=this.value" style="direction:rtl;text-align:right;">
+        </div>
+        <div class="field">
+          <label>القيمة / دورة (جنيه)</label>
+          <input type="number" value="${isChick?'(محسوب تلقائياً)':item.valueCycle}" 
+            ${isChick?'disabled placeholder="محسوب من عدد الكتاكيت × السعر"':''} 
+            oninput="varItems[${i}].valueCycle=parseFloat(this.value)||0"
+            style="${isChick?'background:#e0e0e0;color:#888;':''}">
+          ${isChick?'<span class="hint">= عدد الكتاكيت × سعر الكتكوت (يُحدَّد في حقل السعر أدناه)</span>':''}
+        </div>
+        ${isChick?`<div class="field"><label>سعر الكتكوت الواحد (جنيه)</label><input type="number" id="chickPrice" value="7" min="1"></div>`:''}
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function addVarItem() {
+  varItems.push({ name: 'بند متغير جديد', valueCycle: 0 });
+  renderVar();
+}
+function removeVar(i) { varItems.splice(i,1); renderVar(); }
+
+// ============================================================
+// FORMAT NUMBERS
+// ============================================================
+function fmt(n) {
+  if (isNaN(n)) return '0';
+  return Math.round(n).toLocaleString('ar-EG');
+}
+function fmtD(n) {
+  if (isNaN(n)) return '0';
+  return parseFloat(n.toFixed(2)).toLocaleString('ar-EG');
+}
+
+// ============================================================
+// MAIN CALCULATE
+// ============================================================
+function calculate() {
+
+  // --- Inputs ---
+  const chicks     = parseFloat(document.getElementById('chicks').value)     || 5000;
+  const cycles     = parseFloat(document.getElementById('cycles').value)     || 6;
+  const mortality  = parseFloat(document.getElementById('mortality').value)  || 2;
+  const avgWeight  = parseFloat(document.getElementById('avgWeight').value)  || 2;
+  const pricePerKg = parseFloat(document.getElementById('pricePerKg').value) || 27;
+  const creditRate = (parseFloat(document.getElementById('creditRate').value) || 14.3) / 100;
+  const litterSales   = parseFloat(document.getElementById('litterSales').value)   || 0;
+  const otherReturns  = parseFloat(document.getElementById('otherReturns').value)  || 0;
+  const chickPriceEl  = document.getElementById('chickPrice');
+  const chickPrice    = chickPriceEl ? parseFloat(chickPriceEl.value)||7 : 7;
+
+  // --- Calculated base ---
+  const chicksSold    = chicks * (1 - mortality/100);
+  const broilerSalesC = chicksSold * avgWeight * pricePerKg;
+  const totalReturnC  = broilerSalesC + litterSales + otherReturns;
+  const totalReturnY  = totalReturnC * cycles;
+
+  // --- Fixed costs ---
+  let totalInvestment = 0;
+  let totalDepYear    = 0;
+  let totalDepCycle   = 0;
+  const fixedRows     = [];
+
+  fixedItems.forEach(item => {
+    const depYear  = item.cost / item.years;
+    const depCycle = depYear / cycles;
+    totalInvestment += item.cost;
+    totalDepYear    += depYear;
+    totalDepCycle   += depCycle;
+    fixedRows.push({ name: item.name, cost: item.cost, years: item.years, depYear, depCycle });
+  });
+
+  // --- Variable costs ---
+  varItems[0].valueCycle = chicks * chickPrice; // auto-calc chicks
+  let totalVarCycle = 0;
+  const varRows = [];
+  varItems.forEach(item => {
+    totalVarCycle += item.valueCycle;
+    varRows.push({ name: item.name, valueCycle: item.valueCycle, valueYear: item.valueCycle * cycles });
+  });
+
+  // Variable costs WITHOUT labor (for rounded capital)
+  const laborItem = varItems.find(v => v.name.toLowerCase().includes('labor') || v.name.includes('عمالة'));
+  const laborCost = laborItem ? laborItem.valueCycle : 4000;
+  const varWithoutLabor = totalVarCycle - laborCost;
+
+  // --- Total costs ---
+  const totalCostCycleNoCredit = totalDepCycle + totalVarCycle;
+  const totalCostYearNoCredit  = totalCostCycleNoCredit * cycles;
+
+  // --- Total capital ---
+  const totalCapital   = totalInvestment + varWithoutLabor; // variable without labor (first cycle)
+  const roundedCapital = totalVarCycle - 4000; // variable without labor per cycle (rounded capital)
+
+  // --- Net profit (no credit) ---
+  const netProfitC     = totalReturnC - totalCostCycleNoCredit;
+  const netProfitY     = netProfitC * cycles;
+
+  // --- Credit scenarios ---
+  const creditAdd50  = totalCapital * 0.5  * creditRate;
+  const creditAdd100 = totalCapital * 1.0  * creditRate;
+
+  const totalCostWith50  = totalCostYearNoCredit + creditAdd50;
+  const totalCostWith100 = totalCostYearNoCredit + creditAdd100;
+
+  const netProfit50  = totalReturnY - totalCostWith50;
+  const netProfit100 = totalReturnY - totalCostWith100;
+
+  // --- Profitability measures helper ---
+  function measures(tc, tr, np, invCost, totCap, roundedCap) {
+    return {
+      totalCosts:     tc,
+      totalReturns:   tr,
+      netProfit:      np,
+      roundedCapital: roundedCap,
+      pNP_TC:         (np / tc  * 100),
+      pTR_TC:         (tr / tc  * 100),
+      capReturnRate:  (np / invCost * 100),
+      capCycle:       invCost / np,
+    };
+  }
+
+  const m0   = measures(totalCostYearNoCredit, totalReturnY, netProfitY, totalInvestment, totalCapital, roundedCapital * cycles);
+  const m50  = measures(totalCostWith50,       totalReturnY, netProfit50, totalInvestment, totalCapital, roundedCapital * cycles);
+  const m100 = measures(totalCostWith100,      totalReturnY, netProfit100, totalInvestment, totalCapital, roundedCapital * cycles);
+
+  // ============================================================
+  // RENDER RESULTS
+  // ============================================================
+
+  // Summary cards
+  document.getElementById('r_totalCostCycle').textContent  = fmt(totalCostCycleNoCredit);
+  document.getElementById('r_totalReturnCycle').textContent = fmt(totalReturnC);
+  document.getElementById('r_netProfitCycle').textContent  = fmt(netProfitC);
+  document.getElementById('r_totalCostYear').textContent   = fmt(totalCostYearNoCredit);
+  document.getElementById('r_totalReturnYear').textContent  = fmt(totalReturnY);
+  document.getElementById('r_netProfitYear').textContent   = fmt(netProfitY);
+
+  // Fixed table
+  let ft = '';
+  fixedRows.forEach(r => {
+    ft += `<tr>
+      <td>${r.name}</td>
+      <td class="num">${fmt(r.cost)}</td>
+      <td class="num">${r.years}</td>
+      <td class="num">${fmt(r.depYear)}</td>
+      <td class="num">${fmt(r.depCycle)}</td>
+    </tr>`;
+  });
+  ft += `<tr class="total-row">
+    <td>الإجمالي</td>
+    <td class="num">${fmt(totalInvestment)}</td>
+    <td>—</td>
+    <td class="num">${fmt(totalDepYear)}</td>
+    <td class="num">${fmt(totalDepCycle)}</td>
+  </tr>`;
+  document.getElementById('fixedResultTable').innerHTML = ft;
+
+  // Var table
+  let vt = '';
+  varRows.forEach(r => {
+    vt += `<tr><td>${r.name}</td><td class="num">${fmt(r.valueCycle)}</td><td class="num">${fmt(r.valueYear)}</td></tr>`;
+  });
+  vt += `<tr class="total-row"><td>الإجمالي</td><td class="num">${fmt(totalVarCycle)}</td><td class="num">${fmt(totalVarCycle*cycles)}</td></tr>`;
+  document.getElementById('varResultTable').innerHTML = vt;
+
+  // Total costs shorthand
+  document.getElementById('rt_fixedDep').textContent  = fmt(totalDepCycle);
+  document.getElementById('rt_fixedDepY').textContent = fmt(totalDepYear);
+  document.getElementById('rt_varCost').textContent   = fmt(totalVarCycle);
+  document.getElementById('rt_varCostY').textContent  = fmt(totalVarCycle * cycles);
+  document.getElementById('rt_total').textContent     = fmt(totalCostCycleNoCredit);
+  document.getElementById('rt_totalY').textContent    = fmt(totalCostYearNoCredit);
+
+  // Returns table
+  let rt = `
+    <tr>
+      <td>بيع الدواجن (Broiler sales)</td>
+      <td style="font-size:0.8rem;">${fmt(chicksSold)} طائر × ${avgWeight} كجم × ${pricePerKg} جنيه</td>
+      <td class="num">${fmt(broilerSalesC)}</td>
+      <td class="num">${fmt(broilerSalesC*cycles)}</td>
+    </tr>
+    <tr>
+      <td>بيع الزبالة (Litter sales)</td>
+      <td>—</td>
+      <td class="num">${fmt(litterSales)}</td>
+      <td class="num">${fmt(litterSales*cycles)}</td>
+    </tr>`;
+  if (otherReturns > 0) {
+    rt += `<tr><td>إيرادات أخرى</td><td>—</td><td class="num">${fmt(otherReturns)}</td><td class="num">${fmt(otherReturns*cycles)}</td></tr>`;
+  }
+  rt += `<tr class="total-row"><td>الإجمالي</td><td>—</td><td class="num">${fmt(totalReturnC)}</td><td class="num">${fmt(totalReturnY)}</td></tr>`;
+  document.getElementById('returnResultTable').innerHTML = rt;
+
+  // Economic analysis table
+  const rows = [
+    { label: 'إجمالي رأس المال (Total capital)', f: m => fmt(m0.totalCosts===m.totalCosts? totalCapital : totalCapital) },
+    { label: 'رأس المال الدائر (Rounded capital)', f: m => fmt(roundedCapital * cycles) },
+    { label: 'إجمالي التكاليف (Total costs)', f: m => fmt(m.totalCosts) },
+    { label: 'إجمالي العائدات (Total returns)', f: m => fmt(m.totalReturns) },
+    { label: 'صافي الربح (Net profit)', f: m => {
+      const cls = m.netProfit >= 0 ? 'g' : 'r';
+      return `<span class="${cls}">${fmt(m.netProfit)}</span>`;
+    }},
+    { label: '% صافي ربح / إجمالي تكاليف (% NP/TC)', f: m => `<span class="${m.pNP_TC>=0?'g':'r'}">${fmtD(m.pNP_TC)}%</span>` },
+    { label: '% إجمالي عائد / إجمالي تكاليف (% TR/TC)', f: m => `${fmtD(m.pTR_TC)}%` },
+    { label: 'معدل عائد رأس المال (Capital return rate)', f: m => `${fmtD(m.capReturnRate)}%` },
+    { label: 'دورة رأس المال (Capital cycle) — سنوات', f: m => `${fmtD(m.capCycle)} سنة` },
+  ];
+
+  let et = '';
+  rows.forEach(row => {
+    et += `<tr>
+      <td>${row.label}</td>
+      <td>${row.f(m0)}</td>
+      <td>${row.f(m50)}</td>
+      <td>${row.f(m100)}</td>
+    </tr>`;
+  });
+  // Add credit cost rows
+  et += `<tr style="background:#f9fbe7;">
+    <td style="font-size:0.8rem;color:#888;">تكلفة القرض المضافة (جنيه/سنة)</td>
+    <td>—</td>
+    <td><span style="color:#e65100;font-size:0.83rem;">${fmt(creditAdd50)}</span></td>
+    <td><span style="color:#c62828;font-size:0.83rem;">${fmt(creditAdd100)}</span></td>
+  </tr>`;
+  document.getElementById('econTable').innerHTML = et;
+
+  // Verdict
+  const verdictEl = document.getElementById('verdictBox');
+  if (netProfitY >= 0) {
+    verdictEl.innerHTML = `<div class="verdict profitable">✅ المشروع مربح — صافي الربح السنوي: ${fmt(netProfitY)} جنيه — This project is PROFITABLE</div>`;
+  } else {
+    verdictEl.innerHTML = `<div class="verdict loss">❌ المشروع غير مربح في الوضع الحالي — يجب مراجعة التكاليف أو الأسعار</div>`;
+  }
+
+  // Show results
+  document.getElementById('resultsWrapper').classList.add('show');
+  document.getElementById('noResults').style.display = 'none';
+  goSection('s5', document.querySelectorAll('.step-btn')[4]);
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetAll() {
+  document.getElementById('resultsWrapper').classList.remove('show');
+  document.getElementById('noResults').style.display = '';
+  goSection('s1', document.querySelectorAll('.step-btn')[0]);
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+init();
+</script>
+</body>
+</html>
